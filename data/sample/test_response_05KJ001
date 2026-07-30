@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "geojson-id-do-not-use",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-98.0, 50.0]
+      },
+      "properties": {
+        "IDENTIFIER": "both",
+        "STATION_NUMBER": "05PF062",
+        "STATION_NAME": "RED RIVER AT ST. AGATHE",
+        "PROV_TERR_STATE_LOC": "MB",
+        "DATETIME": "2020-07-28T14:00:00Z",
+        "DATETIME_LST": "2020-07-28T09:00:00-05:00",
+        "LEVEL": 232.4,
+        "DISCHARGE": 410.2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "level-only",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-99.0, 51.0]
+      },
+      "properties": {
+        "IDENTIFIER": "level-only",
+        "STATION_NUMBER": "05AA001",
+        "STATION_NAME": "LEVEL STATION",
+        "PROV_TERR_STATE_LOC": "MB",
+        "DATETIME": "2020-07-28T14:05:00Z",
+        "DATETIME_LST": "2020-07-28T09:05:00-05:00",
+        "LEVEL": 12.3,
+        "DISCHARGE": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "discharge-only",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-100.0, 52.0]
+      },
+      "properties": {
+        "IDENTIFIER": "discharge-only",
+        "STATION_NUMBER": "05AA002",
+        "STATION_NAME": "DISCHARGE STATION",
+        "PROV_TERR_STATE_LOC": "MB",
+        "DATETIME": "2020-07-28T14:10:00Z",
+        "DATETIME_LST": "2020-07-28T09:10:00-05:00",
+        "LEVEL": null,
+        "DISCHARGE": 99.8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-measurements",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-101.0, 53.0]
+      },
+      "properties": {
+        "IDENTIFIER": "no-measurements",
+        "STATION_NUMBER": "05AA003",
+        "STATION_NAME": "NULL STATION",
+        "PROV_TERR_STATE_LOC": "MB",
+        "DATETIME": "2020-07-28T14:15:00Z",
+        "DATETIME_LST": "2020-07-28T09:15:00-05:00",
+        "LEVEL": null,
+        "DISCHARGE": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "duplicate-geojson-id",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-98.0, 50.0]
+      },
+      "properties": {
+        "IDENTIFIER": "both",
+        "STATION_NUMBER": "05PF062",
+        "STATION_NAME": "RED RIVER AT ST. AGATHE",
+        "PROV_TERR_STATE_LOC": "MB",
+        "DATETIME": "2020-07-28T14:00:00Z",
+        "DATETIME_LST": "2020-07-28T09:00:00-05:00",
+        "LEVEL": 232.4,
+        "DISCHARGE": 410.2
+      }
+    }
+  ],
+  "links": [
+    {
+      "href": "https://api.weather.gc.ca/current-page",
+      "rel": "self"
+    },
+    {
+      "href": "https://api.weather.gc.ca/next-page",
+      "rel": "next"
+    }
+  ],
+  "numberMatched": 20,
+  "numberReturned": 5
+}
