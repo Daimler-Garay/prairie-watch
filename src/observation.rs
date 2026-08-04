@@ -115,6 +115,14 @@ mod tests {
         );
         assert_eq!(observations[0].observation_id, "both");
         assert_eq!(
+            observations[0].observed_at,
+            "2020-07-28T14:00:00Z".parse::<DateTime<Utc>>().unwrap()
+        );
+        assert_eq!(
+            observations[0].observed_at_local.offset().local_minus_utc(),
+            -18_000
+        );
+        assert_eq!(
             (observations[0].longitude, observations[0].latitude),
             (-98.0, 50.0)
         );
@@ -136,14 +144,27 @@ mod tests {
         );
 
         observations[0].province = "SK".to_owned();
+        observations[0].observation_id = " ".to_owned();
+        observations[0].station_number.clear();
+        observations[0].station_name.clear();
         observations[0].longitude = 181.0;
+        observations[0].latitude = -91.0;
         observations[0].water_level = Some(f64::NAN);
+        observations[0].discharge = Some(f64::INFINITY);
+        let future = Utc::now() + TimeDelta::hours(1);
+        observations[0].observed_at = future;
         assert_eq!(
             observations[0].validate(),
             vec![
+                ValidationError::MissingField("observation_id"),
+                ValidationError::MissingField("station_number"),
+                ValidationError::MissingField("station_name"),
                 ValidationError::InvalidProvince("SK".to_owned()),
                 ValidationError::InvalidLongitude(181.0),
+                ValidationError::InvalidLatitude(-91.0),
                 ValidationError::NonFiniteWaterLevel,
+                ValidationError::NonFiniteDischarge,
+                ValidationError::FutureTimestamp(future),
             ]
         );
     }

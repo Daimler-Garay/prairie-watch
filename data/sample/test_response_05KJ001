@@ -68,9 +68,7 @@
         "STATION_NAME": "NULL STATION",
         "PROV_TERR_STATE_LOC": "MB",
         "DATETIME": "2020-07-28T14:15:00Z",
-        "DATETIME_LST": "2020-07-28T09:15:00-05:00",
-        "LEVEL": null,
-        "DISCHARGE": null
+        "DATETIME_LST": "2020-07-28T09:15:00-05:00"
       }
     },
     {

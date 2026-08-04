@@ -1,32 +1,34 @@
--- rising water levels
--- this is flawed as it only compares the two LATEST non-null records
-WITH change as (
+WITH changes AS (
     SELECT
+        station_number,
+        observed_at,
+        water_level,
+        lag(water_level) OVER (
+            PARTITION BY station_number
+            ORDER BY observed_at
+        ) AS previous_water_level
+    FROM read_parquet(
+        'data/processed/observations/**/*.parquet',
+        hive_partitioning = true
+    )
+    WHERE water_level IS NOT NULL
+),
+latest AS (
+    SELECT
+        *,
+        row_number() OVER (
+            PARTITION BY station_number
+            ORDER BY observed_at DESC
+        ) AS recency
+    FROM changes
+)
+SELECT
     station_number,
     observed_at,
+    previous_water_level,
     water_level,
-    lag(water_level) over (
-        partition by station_number
-        order by observed_at
-    ) as previous water_level
-    from observations
-    where water_level is not null
-),
-latest as (
-    select
-    *
-    row_number() over (
-        partition by station_number
-        order by observed_at desc
-    ) as row_number
-    from changes
-)
-select
-station_number,
-observed_at,
-previous_water_level,
-water_level,
-water_level - previous_water_level as change
-from latest
-where row_number = 1
-and water_level > previous_water_level;
+    water_level - previous_water_level AS change
+FROM latest
+WHERE recency = 1
+  AND water_level > previous_water_level
+ORDER BY change DESC;

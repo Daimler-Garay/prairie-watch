@@ -1,3 +1,5 @@
 /target
 /data/raw/
 /data/processed/
+/data/state.json
+/data/state.json.tmp

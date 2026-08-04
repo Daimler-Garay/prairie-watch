@@ -13,8 +13,8 @@ use parquet::arrow::{ArrowWriter, arrow_reader::ParquetRecordBatchReaderBuilder}
 
 use crate::observation::Observation;
 
-pub fn save_raw_response(body: &[u8], collected_at: DateTime<Utc>) -> Result<PathBuf> {
-    let directory = PathBuf::from("data/raw")
+fn save_raw_response_to(root: &Path, body: &[u8], collected_at: DateTime<Utc>) -> Result<PathBuf> {
+    let directory = root
         .join(format!("ingestion_date={}", collected_at.format("%F")))
         .join(format!("hour={}", collected_at.format("%H")));
     std::fs::create_dir_all(&directory)?;
@@ -31,6 +31,10 @@ pub fn save_raw_response(body: &[u8], collected_at: DateTime<Utc>) -> Result<Pat
     file.flush()?;
 
     Ok(path)
+}
+
+pub fn save_raw_response(body: &[u8], collected_at: DateTime<Utc>) -> Result<PathBuf> {
+    save_raw_response_to(Path::new("data/raw"), body, collected_at)
 }
 
 fn observation_batch(observations: &[&Observation]) -> Result<RecordBatch> {
@@ -260,9 +264,36 @@ mod tests {
         assert_eq!(second_count, 0);
         assert!(second_paths.is_empty());
         assert_eq!(saved.num_rows(), 4);
+        assert!(
+            first_paths[0]
+                .to_string_lossy()
+                .contains("year=2020/month=07/day=28")
+        );
         assert_eq!(saved.schema().field(8).name(), "longitude");
         assert_eq!(saved.schema().field(9).name(), "latitude");
 
+        Ok(())
+    }
+
+    #[test]
+    fn saves_exact_raw_body_without_overwriting() -> Result<()> {
+        let root = std::env::temp_dir().join(format!(
+            "prairie-watch-raw-{}-{}",
+            std::process::id(),
+            Utc::now().timestamp_nanos_opt().unwrap()
+        ));
+        let collected_at = "2026-07-31T18:05:06.123456789Z".parse()?;
+        let body = br#"{"unchanged":true}"#;
+
+        let path = save_raw_response_to(&root, body, collected_at)?;
+        assert_eq!(std::fs::read(&path)?, body);
+        assert!(
+            path.to_string_lossy()
+                .contains("ingestion_date=2026-07-31/hour=18")
+        );
+        assert!(save_raw_response_to(&root, body, collected_at).is_err());
+
+        std::fs::remove_dir_all(root)?;
         Ok(())
     }
 }
